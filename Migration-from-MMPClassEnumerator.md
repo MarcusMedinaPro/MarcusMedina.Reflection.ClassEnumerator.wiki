@@ -9,17 +9,13 @@ dotnet remove package MMPClassEnumerator
 dotnet add package MarcusMedina.Reflection.ClassEnumerator
 ```
 
-## Step 2 — Update namespace
+## Step 2 — Nothing to change in code
+
+The namespace stayed `MarcusMedinaPro.ClassEnumerator` — only the NuGet package ID changed. The class name `EnumerateClasses<T>` and all methods are unchanged, so existing `using` statements and call sites keep working as-is.
 
 ```csharp
-// Before
-using MarcusMedinaPro.ClassEnumerator;
-
-// After
-using MarcusMedina.ClassEnumerator;
+using MarcusMedinaPro.ClassEnumerator; // still correct
 ```
-
-The class name `EnumerateClasses<T>` and all methods are unchanged.
 
 ## Version history
 

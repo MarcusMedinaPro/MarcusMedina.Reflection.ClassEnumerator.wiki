@@ -1,6 +1,8 @@
 # API Reference
 
-Namespace: `MarcusMedina.ClassEnumerator`
+Namespace: `MarcusMedinaPro.ClassEnumerator`
+
+> Note: the NuGet package is `MarcusMedina.Reflection.ClassEnumerator`; the namespace has always stayed `MarcusMedinaPro.ClassEnumerator`, unchanged since the old `MMPClassEnumerator` package.
 
 ## `EnumerateClasses<T>`
 
@@ -28,22 +30,30 @@ Returns instances of all non-abstract classes whose **direct base class** is `T`
 - Results are sorted by type name.
 - Classes must have a public parameterless constructor.
 
-### `GetTypesByInterface`
+### `ListClassesByInterface`
 
 ```csharp
-IEnumerable<Type> GetTypesByInterface(bool useCache = false, Assembly? assembly = null)
+IEnumerable<Type> ListClassesByInterface(bool useCache = false, Assembly? assembly = null)
 ```
 
 Like `GetClassesByInterface` but returns `Type` objects instead of instances.
 Useful when you need to inspect types without instantiating them.
 
-### `GetTypesByInheritance`
+### `ListClassesByInheritance`
 
 ```csharp
-IEnumerable<Type> GetTypesByInheritance(bool useCache = false, Assembly? assembly = null)
+IEnumerable<Type> ListClassesByInheritance(bool useCache = false, Assembly? assembly = null)
 ```
 
 Like `GetClassesByInheritance` but returns `Type` objects.
+
+### `ClearCache`
+
+```csharp
+void ClearCache()
+```
+
+Clears all cached results for every generic instantiation of `EnumerateClasses<T>`. Useful if assemblies are loaded dynamically at runtime and a previously cached scan is now stale.
 
 ## Parameters
 
@@ -54,4 +64,4 @@ Like `GetClassesByInheritance` but returns `Type` objects.
 
 ## Performance
 
-Without cache, reflection scans all types on every call. Enable `useCache: true` in hot paths or for plugins discovered at startup.
+Without cache, reflection scans all types on every call. Enable `useCache: true` in hot paths or for plugins discovered at startup. Call `ClearCache()` if you load assemblies dynamically after the first scan.

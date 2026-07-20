@@ -11,7 +11,7 @@ Requires .NET 10+
 ## By interface
 
 ```csharp
-using MarcusMedina.ClassEnumerator;
+using MarcusMedinaPro.ClassEnumerator;
 
 public interface ICommand { void Execute(); }
 public class SaveCommand  : ICommand { public void Execute() => Console.WriteLine("Saving…"); }

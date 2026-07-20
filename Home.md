@@ -1,4 +1,4 @@
-# MarcusMedina.ClassEnumerator
+# MarcusMedina.Reflection.ClassEnumerator
 
 Discover and instantiate classes at runtime using reflection — by interface or by inheritance. Includes optional caching for performance.
 
@@ -25,7 +25,7 @@ dotnet add package MarcusMedina.Reflection.ClassEnumerator
 ## Quick Example
 
 ```csharp
-using MarcusMedina.ClassEnumerator;
+using MarcusMedinaPro.ClassEnumerator;
 
 // Get all classes implementing IPlugin
 var plugins = EnumerateClasses<IPlugin>.GetClassesByInterface();
@@ -34,6 +34,8 @@ foreach (var plugin in plugins)
     plugin.Run();
 ```
 
+> Note: the NuGet package is `MarcusMedina.Reflection.ClassEnumerator`, but the C# namespace is still `MarcusMedinaPro.ClassEnumerator` — it never changed when the package was renamed.
+
 ## Links
 - [NuGet.org](https://www.nuget.org/packages/MarcusMedina.Reflection.ClassEnumerator/)
-- [GitHub](https://github.com/MarcusMedinaPro/MarcusMedina.ClassEnumerator)
+- [GitHub](https://github.com/MarcusMedinaPro/MarcusMedina.Reflection.ClassEnumerator)
