@@ -19,7 +19,8 @@ dotnet add package MarcusMedina.Reflection.ClassEnumerator
 
 ## Pages
 - [[Getting Started]]
-- [[API Reference]]
+- [[API Overview]]
+- [[Advanced Usage]]
 - [[Migration from MMPClassEnumerator]]
 
 ## Quick Example
